@@ -6,8 +6,8 @@ from tree.base import BaseTree, Node
 class BinaryTree(BaseTree):
     """A binary tree implementation that supports insertion using breadth-first search (BFS).
 
-    This class extends BaseTree and provides methods for inserting nodes level by level
-    and finding specific nodes in the tree.
+    This class extends BaseTree and provides methods for inserting nodes level by level,
+    finding specific nodes, and performing various tree traversals (BFS, pre-order, in-order, post-order).
     """
 
     def insert_bfs(self, key):
@@ -89,3 +89,101 @@ class BinaryTree(BaseTree):
                 last = node
             
         return last or self.root
+    
+    def bfs(self):
+        """Perform breadth-first search traversal of the binary tree.
+
+        Returns a list of node keys in level-order (left to right, top to bottom).
+
+        :return: List of keys in BFS order.
+        :rtype: list
+        """
+        q = deque([])
+        
+        if not self.root:
+            return []
+
+        q.append(self.root)
+        res = []
+        
+        while q:
+            node = q.popleft()
+            res.append(node.key)
+            
+            if node.left:
+                q.append(node.left)
+            
+            if node.right:
+                q.append(node.right)
+        
+        return res
+    
+    def pre_order(self):
+        """Perform pre-order traversal of the binary tree.
+
+        Returns a list of node keys in pre-order (root, left subtree, right subtree).
+
+        :return: List of keys in pre-order.
+        :rtype: list
+        """
+        res = []
+        
+        def _pre_order(root):
+            nonlocal res
+            
+            if not root:
+                return
+            
+            res.append(root.key)
+            _pre_order(root.left)
+            _pre_order(root.right)
+        
+        _pre_order(self.root)
+        return res
+
+    def in_order(self):
+        """Perform in-order traversal of the binary tree.
+
+        Returns a list of node keys in in-order (left subtree, root, right subtree).
+
+        :return: List of keys in in-order.
+        :rtype: list
+        """
+        res = []
+        
+        def _in_order(root):
+            nonlocal res
+            
+            if not root:
+                return
+            
+            _in_order(root.left)
+            res.append(root.key)
+            _in_order(root.right)
+        
+        _in_order(self.root)
+        return res
+        
+    def post_order(self):
+        """Perform post-order traversal of the binary tree.
+
+        Returns a list of node keys in post-order (left subtree, right subtree, root).
+
+        :return: List of keys in post-order.
+        :rtype: list
+        """
+        res = []
+        
+        def _post_order(root):
+            nonlocal res
+            
+            if not root:
+                return
+            
+            _post_order(root.left)
+            _post_order(root.right)
+            res.append(root.key)
+        
+        _post_order(self.root)
+        return res
+        

@@ -13,6 +13,10 @@ def main():
     tree.insert_bfs(7)
     
     print(tree)
+    print("BFS:", tree.bfs())
+    print("Pre-Order:", tree.pre_order())
+    print("In-Order:", tree.in_order())
+    print("Post-Order:", tree.post_order())
 
 
 if __name__ == "__main__":
